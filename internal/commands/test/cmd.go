@@ -47,6 +47,9 @@ and its output and error streams.
 			if err != nil {
 				return err
 			}
+			if fld.IsEmpty() {
+				return nil
+			}
 			fld.Accept(p)
 			filter := parsren.AllBlocks
 			if flags.label != "" {
